@@ -42,8 +42,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 h2{font-size:18px;margin:0 0 4px}
 .lede{color:var(--muted);margin:0 0 16px;font-size:15px}
 /* home */
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
-.mode{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 14px;text-align:left;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.mode[hidden]{display:none}
+.mode{display:flex;flex-direction:column;justify-content:flex-start;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:16px 14px;text-align:left;box-shadow:0 4px 0 var(--ink);transition:transform .08s}
 .mode:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .mode .big{font-size:26px;font-weight:900;display:block}
 .mode .en{font-weight:700}
@@ -351,13 +352,13 @@ mark.g{background:var(--hi-soft);color:inherit;border-bottom:3px solid var(--hi)
       <div class="orderrow"><span>Order</span><button class="tog" data-horder="random">Random</button><button class="tog" data-horder="seq">Lesson order</button><small>applies to every mode</small></div>
     </div>
     <div class="modes">
+      <button class="mode drill bare" id="goBare"><span class="big kj">スライド</span><span class="en">🃏 Bare-bones slideshow</span><span class="d">Just the grammar, no sentences: "How do you say… must, have to?" — pause — なければいけません. Or Japanese first, then the meaning.</span></button>
+      <button class="mode drill" id="goDrill"><span class="big kj">聞いて言う</span><span class="en">🎧 Hands-free drill</span><span class="d">Rapid-fire by voice: hear "How would you say…", answer out loud, then hear the Japanese with the grammar part highlighted. Or flip it: Japanese first, then the meaning.</span></button>
+      <button class="mode say" id="goSay"><span class="big kj">言ってみる</span><span class="en">How do you say it?</span><span class="d">A situation, then pick the whole sentence you'd actually say. 10 questions.</span></button>
       <button class="mode" id="goLearn"><span class="big kj">学ぶ</span><span class="en">Learn</span><span class="d">A lesson card, then a quick quiz on that point. Goes through the grammar in your lesson range.</span></button>
       <button class="mode quiz" id="goQuiz"><span class="big kj">試す</span><span class="en">Quiz</span><span class="d">10 questions, combo multiplier. In random order, misses come back more often.</span></button>
-      <button class="mode say" id="goSay"><span class="big kj">言ってみる</span><span class="en">How do you say it?</span><span class="d">A situation, then pick the whole sentence you'd actually say. 10 questions.</span></button>
-      <button class="mode drill" id="goDrill"><span class="big kj">聞いて言う</span><span class="en">🎧 Hands-free drill</span><span class="d">Rapid-fire by voice: hear "How would you say…", answer out loud, then hear the Japanese with the grammar part highlighted. Or flip it: Japanese first, then the meaning.</span></button>
-      <button class="mode drill bare" id="goBare"><span class="big kj">スライド</span><span class="en">🃏 Bare-bones slideshow</span><span class="d">Just the grammar, no sentences: "How do you say… must, have to?" — pause — なければいけません. Or Japanese first, then the meaning.</span></button>
-      <button class="mode arcade" id="goArcade"><span class="big">文法インベーダー</span><span class="en">👾 Bunpō Invaders</span><span class="d">Arcade mode: answer choices fly down as invaders. Shoot the one that completes the sentence. Each wave starts with a quick lesson on its target grammar.</span></button>
-      <button class="mode ramen" id="goRamen"><span class="big kj">文法らーめん屋</span><span class="en">🍜 Ramen Rush</span><span class="d">Run a ramen counter. Customers order what they want to say; you cook the sentence piece by piece before their patience runs out. New grammar arrives as recipe cards.</span></button>
+      <button hidden class="mode arcade" id="goArcade"><span class="big">文法インベーダー</span><span class="en">👾 Bunpō Invaders</span><span class="d">Arcade mode: answer choices fly down as invaders. Shoot the one that completes the sentence. Each wave starts with a quick lesson on its target grammar.</span></button>
+      <button hidden class="mode ramen" id="goRamen"><span class="big kj">文法らーめん屋</span><span class="en">🍜 Ramen Rush</span><span class="d">Run a ramen counter. Customers order what they want to say; you cook the sentence piece by piece before their patience runs out. New grammar arrives as recipe cards.</span></button>
     </div>
 
     <div class="best" id="best"></div>
@@ -446,7 +447,7 @@ mark.g{background:var(--hi-soft);color:inherit;border-bottom:3px solid var(--hi)
     <div class="result" id="resultBox"></div>
   </section>
 
-  <div class="sig"><span class="logo"><span class="brand-s">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span>2026</span><span>v12.07b</span></div>
+  <div class="sig"><span class="logo"><span class="brand-s">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span>2026</span><span>v12.08a</span></div>
 </div>
 
 <div class="modal" id="modal"><div class="lcard" id="modalCard"></div></div>
