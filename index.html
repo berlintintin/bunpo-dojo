@@ -93,6 +93,9 @@ h2{font-size:18px;margin:0 0 4px}
 .prow .pt{flex:1;min-width:0}
 .prow .pt b{display:block;font-size:15px}
 .prow .pt span{font-size:13px;color:var(--muted)}
+.prow .pt span.rl{display:block;font-size:13.5px;line-height:1.5;color:var(--ink);opacity:.85;margin-top:3px}
+.prow{align-items:flex-start}
+.prow .meter{margin-top:4px}
 .meter{display:flex;gap:3px}
 .meter i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line)}
 .meter i.f{background:var(--ok);border-color:var(--ok)}
@@ -447,7 +450,7 @@ mark.g{background:var(--hi-soft);color:inherit;border-bottom:3px solid var(--hi)
     <div class="result" id="resultBox"></div>
   </section>
 
-  <div class="sig"><span class="logo"><span class="brand-s">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span>2026</span><span>v12.08a</span></div>
+  <div class="sig"><span class="logo"><span class="brand-s">ハインゼの<b>楽</b>しさ</span><small>Fun by Heinze</small></span><span>2026</span><span>v12.08b</span></div>
 </div>
 
 <div class="modal" id="modal"><div class="lcard" id="modalCard"></div></div>
@@ -2091,7 +2094,7 @@ function renderHome(){
   $("map").innerHTML = LESSONS.map(l => `<details class="lgroup ${enabled.includes(l) ? "" : "off"}" ${openGroups.has(l) ? "open" : ""} data-l="${l}"><summary><h3>Lesson ${l} <span>${POINTS.filter(p => p.l === l).length} points</span></h3></summary>${
     POINTS.filter(p => p.l === l).map(p => { const lv = level(p.id), x = m(p.id);
       const dots = [0,1,2,3,4].map(i => `<i class="${i < lv ? "f" : (x.w > x.r && i === 0 ? "w" : "")}"></i>`).join("");
-      return `<button class="prow" data-id="${p.id}"><span class="pt"><b>${rb(p.title)}</b><span class="kj">${rb(p.pat)}</span></span><span class="meter">${dots}</span></button>`; }).join("")
+      return `<button class="prow" data-id="${p.id}"><span class="pt"><b>${rb(p.title)}</b><span class="kj">${rb(p.pat)}</span><span class="rl">${rb(p.rule)}</span></span><span class="meter">${dots}</span></button>`; }).join("")
   }</details>`).join("");
 }
 const openGroups = new Set();
